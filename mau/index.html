@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu mẫu 5 ngôn ngữ</title>
+<style>
+:root{--bg:#fbf7f0;--ink:#2a2118;--muted:#7a6a58;--accent:#b5452b;--line:#e6dccd;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans SC","Noto Sans KR",sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:16px}
+.demo{background:#fff3cd;border:1px solid #e8d48a;border-radius:8px;padding:8px 12px;font-size:13px;margin-bottom:12px}
+header{text-align:center;padding:12px 0 8px}
+header h1{margin:0;font-size:28px;letter-spacing:.5px}
+header p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.langs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:14px 0 18px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2}
+.langs button{border:1px solid var(--line);background:var(--card);padding:8px 12px;border-radius:999px;font-size:14px;cursor:pointer}
+.langs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:1px;color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:4px;margin:22px 0 8px}
+.item{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.vi{font-weight:600;font-size:16px}
+.tr{font-size:15px;margin-top:2px}
+.desc{font-size:13px;color:var(--muted);margin-top:2px}
+.tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:4px;padding:1px 5px;margin:4px 4px 0 0;color:var(--muted)}
+.price{font-weight:700;white-space:nowrap}
+footer{font-size:12px;color:var(--muted);text-align:center;margin:24px 0}
+[data-l]{display:none}
+body.all [data-l]{display:block}
+body.all h2 [data-l]{display:inline!important}
+body.all h2 [data-l]+[data-l]::before{content:" · "}
+@media print{.langs,.demo{display:none}body{background:#fff}[data-l]{display:block!important}h2 [data-l]{display:inline!important}h2 [data-l]+[data-l]::before{content:" · "}.item{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="demo">MENU MẪU để giới thiệu dịch vụ, không phải menu của một quán có thật. / Sample menu for demonstration only.</div>
+<header>
+ <h1>Quán Mẫu · Hội An</h1>
+ <p data-l="en">Vietnamese street food · Prices in VND</p>
+ <p data-l="zh">越南街头美食 · 价格单位：越南盾</p>
+ <p data-l="ko">베트남 길거리 음식 · 가격 단위: 동(VND)</p>
+ <p data-l="ru">Вьетнамская уличная еда · Цены в донгах (VND)</p>
+</header>
+<div class="langs" id="langs">
+ <button data-set="en" class="on">English</button>
+ <button data-set="zh">中文</button>
+ <button data-set="ko">한국어</button>
+ <button data-set="ru">Русский</button>
+ <button data-set="all">Tất cả</button>
+</div>
+<main id="menu"></main>
+<footer>
+ <span data-l="en">Please tell staff about any food allergies. ⓟ = contains peanuts, ⓢ = contains seafood, 🌶 = spicy.</span>
+ <span data-l="zh">如有食物过敏请告知服务员。ⓟ = 含花生，ⓢ = 含海鲜，🌶 = 辣。</span>
+ <span data-l="ko">알레르기가 있으시면 직원에게 알려주세요. ⓟ = 땅콩 포함, ⓢ = 해산물 포함, 🌶 = 매운맛.</span>
+ <span data-l="ru">Сообщите персоналу о пищевой аллергии. ⓟ = содержит арахис, ⓢ = содержит морепродукты, 🌶 = острое.</span>
+</footer>
+</div>
+<script>
+const sections=[
+ {vi:"Món chính",en:"Mains",zh:"主食",ko:"메인 요리",ru:"Основные блюда",items:[
+  {vi:"Phở bò tái",p:"55.000",en:["Rare beef pho","Rice noodle soup with thinly sliced rare beef and herbs"],zh:["生牛肉河粉","米粉汤配嫩牛肉片和香草"],ko:["소고기 쌀국수 (레어)","얇게 썬 덜 익힌 소고기와 허브를 올린 쌀국수"],ru:["Фо бо с говядиной","Суп с рисовой лапшой, тонко нарезанной слабо прожаренной говядиной и зеленью"]},
+  {vi:"Bún chả Hà Nội",p:"60.000",en:["Hanoi bun cha","Grilled pork patties and pork belly with rice vermicelli, herbs and dipping sauce"],zh:["河内烤肉米线","烤猪肉饼和五花肉，配米线、香草和蘸汁"],ko:["하노이식 분짜","숯불 돼지고기 완자·삼겹살과 쌀국수면, 허브, 소스"],ru:["Бун ча по-ханойски","Жареные свиные котлетки и грудинка с рисовой лапшой, зеленью и соусом"]},
+  {vi:"Cơm tấm sườn nướng",p:"65.000",en:["Broken rice with grilled pork chop","Served with pickles and fish sauce dressing"],zh:["烤排骨碎米饭","配腌菜和鱼露汁"],ko:["껌떰 (돼지갈비구이 덮밥)","절임 채소와 느억맘 소스 제공"],ru:["Рис ком там с жареной свиной отбивной","Подаётся с маринованными овощами и соусом на основе рыбного соуса"]},
+  {vi:"Cao lầu",p:"50.000",en:["Cao lau (Hoi An noodles)","Chewy noodles with sliced pork, crispy crackers and fresh greens"],zh:["会安高楼面","筋道面条配叉烧猪肉、脆饼和新鲜蔬菜"],ko:["까오러우 (호이안 국수)","쫄깃한 면, 돼지고기, 바삭한 튀김과 채소"],ru:["Као лау (лапша по-хойански)","Упругая лапша со свининой, хрустящими крекерами и зеленью"]},
+  {vi:"Mì Quảng gà",p:"50.000",en:["Quang noodles with chicken","Turmeric noodles in a little broth, topped with peanuts and rice cracker","p"],zh:["广南鸡肉面","姜黄面配少量汤汁，撒花生和米饼","p"],ko:["미꽝 (닭고기 국수)","강황 면에 자작한 국물, 땅콩과 쌀 크래커","p"],ru:["Ми куанг с курицей","Лапша с куркумой в небольшом количестве бульона, с арахисом и рисовым крекером","p"]}
+ ]},
+ {vi:"Món nhẹ",en:"Starters",zh:"小吃",ko:"전채 요리",ru:"Закуски",items:[
+  {vi:"Gỏi cuốn tôm thịt",p:"45.000",en:["Fresh spring rolls","Rice paper rolls with shrimp, pork, herbs; peanut dipping sauce","ps"],zh:["鲜虾猪肉米纸卷","米纸包虾、猪肉和香草，配花生酱","ps"],ko:["월남쌈 (생 스프링롤)","새우, 돼지고기, 허브를 라이스페이퍼로 말아 땅콩 소스와 함께","ps"],ru:["Свежие роллы","Рисовая бумага с креветками, свининой и зеленью; арахисовый соус","ps"]},
+  {vi:"Chả giò",p:"45.000",en:["Fried spring rolls","Crispy rolls filled with pork, vegetables and glass noodles"],zh:["炸春卷","酥脆春卷，内馅为猪肉、蔬菜和粉丝"],ko:["짜조 (튀김 스프링롤)","돼지고기, 채소, 당면으로 속을 채운 바삭한 롤"],ru:["Жареные спринг-роллы","Хрустящие роллы со свининой, овощами и стеклянной лапшой"]},
+  {vi:"Bánh mì thịt",p:"35.000",en:["Banh mi with pork","Vietnamese baguette with pork, pâté, pickles, herbs and chili","h"],zh:["越南猪肉法棍","越南法棍夹猪肉、肝酱、腌菜、香草和辣椒","h"],ko:["반미 (돼지고기)","돼지고기, 파테, 절임 채소, 허브, 고추를 넣은 바게트","h"],ru:["Баньми со свининой","Вьетнамский багет со свининой, паштетом, маринованными овощами, зеленью и перцем чили","h"]}
+ ]},
+ {vi:"Đồ uống",en:"Drinks",zh:"饮品",ko:"음료",ru:"Напитки",items:[
+  {vi:"Cà phê sữa đá",p:"30.000",en:["Iced coffee with condensed milk",""],zh:["越南冰炼乳咖啡",""],ko:["연유 아이스커피 (카페 쓰어 다)",""],ru:["Кофе со льдом и сгущённым молоком",""]},
+  {vi:"Cà phê muối",p:"35.000",en:["Salted cream coffee","Coffee topped with lightly salted milk foam"],zh:["咸奶盖咖啡","咖啡上覆微咸奶盖"],ko:["소금 커피","살짝 짭짤한 우유 크림을 올린 커피"],ru:["Кофе с солёными сливками","Кофе под шапкой слегка солёной молочной пены"]},
+  {vi:"Nước mía",p:"20.000",en:["Sugarcane juice",""],zh:["甘蔗汁",""],ko:["사탕수수 주스",""],ru:["Сок сахарного тростника",""]},
+  {vi:"Sinh tố bơ",p:"40.000",en:["Avocado smoothie",""],zh:["牛油果奶昔",""],ko:["아보카도 스무디",""],ru:["Смузи из авокадо",""]}
+ ]}
+];
+const icon={p:"ⓟ",s:"ⓢ",h:"🌶"};
+const L=["en","zh","ko","ru"];
+let html="";
+for(const s of sections){
+ html+=`<h2>${s.vi} · ${L.map(l=>`<span data-l="${l}" style="display:inline">${s[l]}</span>`).join("")}</h2>`;
+ for(const it of s.items){
+  html+=`<div class="item"><div><div class="vi">${it.vi}</div>`;
+  for(const l of L){const [n,d,f]=it[l];html+=`<div data-l="${l}"><div class="tr">${n} ${(f||"").split("").map(c=>icon[c]).join(" ")}</div>${d?`<div class="desc">${d}</div>`:""}</div>`}
+  html+=`</div><div class="price">${it.p}</div></div>`;
+ }
+}
+document.getElementById("menu").innerHTML=html;
+function setLang(l){
+ document.body.classList.toggle("all",l==="all");
+ document.querySelectorAll("[data-l]").forEach(e=>{if(l==="all")return e.style.removeProperty("display");const inline=e.parentElement.tagName==="H2";e.style.display=e.dataset.l===l?(inline?"inline":"block"):"none"});
+ document.querySelectorAll("#langs button").forEach(b=>b.classList.toggle("on",b.dataset.set===l));
+}
+document.getElementById("langs").onclick=e=>{if(e.target.dataset.set)setLang(e.target.dataset.set)};
+const pref=(navigator.language||"en").slice(0,2);setLang(L.includes(pref)?pref:"en");
+</script>
+</body>
+</html>
